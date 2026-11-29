@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-29",
+  "lab_source_before_edit": "6e6316eed3492d06d31b3c63936a66916b775151",
+  "compiler_baseline": "4295e9c767805b619418f9ab8d0692f186772b1b",
+  "compiler_candidate": "85d9ac12dc8d0829161ed7881783720bcb6791b7",
+  "lab_candidate": "c0afb81",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "driver": "592.00",
+  "os": "Ubuntu 26.04 on WSL2",
+  "host_compiler": "GCC 15.2.0",
+  "python": "3.12.12",
+  "exclusivity": "Laptop GPU also drives the Windows desktop",
+  "baseline_command": "LD_LIBRARY_PATH=/usr/lib/wsl/lib TRITON_LIBCUDA_PATH=/usr/lib/wsl/lib ~/nt-phase0/bin/python tools/phase0_bench.py sum docs/phase2-data/sum-baseline.json",
+  "suite_commands": "repro-command.sh"
+}

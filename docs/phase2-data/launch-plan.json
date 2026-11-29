@@ -1,0 +1,126 @@
+[
+  {
+    "grouped": false,
+    "grid": [
+      "(8192 * 8)"
+    ],
+    "row_group": {},
+    "reduction": {
+      "mode": "row-vector",
+      "axis": 1,
+      "value_shape": [
+        "8",
+        "32"
+      ],
+      "result_shape": [
+        "8"
+      ],
+      "extent": "32",
+      "parallel_axes": [
+        0
+      ],
+      "parallel_shape": [
+        "8"
+      ],
+      "program_shape": [
+        "8192"
+      ],
+      "program_constraints": [
+        [
+          [
+            "8192"
+          ],
+          [
+            "8192",
+            "1"
+          ]
+        ]
+      ],
+      "reductions": [
+        "%2"
+      ],
+      "requires_reduction_domain_mask": true
+    },
+    "pass_trace": [
+      "ssa.canonicalize",
+      "ssa.analyze_effects",
+      "ssa.select_schedule",
+      "ssa.triton.optimize_schedule",
+      "ssa.decompose_linalg",
+      "ssa.validate_target_capabilities"
+    ],
+    "operations": [
+      "dtype.constant",
+      "tensor.cast",
+      "reduce.sum",
+      "mem.store"
+    ]
+  },
+  {
+    "grouped": true,
+    "grid": [
+      "8192"
+    ],
+    "row_group": {
+      "enabled": true,
+      "rows": 8,
+      "reason": "bounded straight-line reduction graph",
+      "projected_output": true,
+      "groups_per_tile": 1,
+      "max_block_elements": 4096,
+      "max_total_elements": 32768,
+      "mapping": "block-vector"
+    },
+    "reduction": {
+      "mode": "row-vector",
+      "axis": 1,
+      "value_shape": [
+        "8",
+        "32"
+      ],
+      "result_shape": [
+        "8"
+      ],
+      "extent": "32",
+      "parallel_axes": [
+        0
+      ],
+      "parallel_shape": [
+        "8"
+      ],
+      "program_shape": [
+        "8192"
+      ],
+      "program_constraints": [
+        [
+          [
+            "8192"
+          ],
+          [
+            "8192",
+            "1"
+          ]
+        ]
+      ],
+      "reductions": [
+        "%2"
+      ],
+      "requires_reduction_domain_mask": true
+    },
+    "pass_trace": [
+      "ssa.canonicalize",
+      "ssa.analyze_effects",
+      "ssa.select_schedule",
+      "ssa.group_reduction_rows",
+      "ssa.triton.optimize_schedule",
+      "ssa.decompose_linalg",
+      "ssa.validate_target_capabilities"
+    ],
+    "operations": [
+      "dtype.constant",
+      "tensor.cast",
+      "reduce.sum",
+      "mem.store"
+    ]
+  }
+]

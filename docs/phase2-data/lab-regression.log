@@ -1,0 +1,143 @@
+.....In file included from /home/zqr/cpython-3.12/include/python3.12/Python.h:12,
+                 from /tmp/tmp7mkweucg/__triton_launcher.c:4:
+/home/zqr/cpython-3.12/include/python3.12/pyconfig.h:1874:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1874 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/zqr/nt-phase0/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmp7mkweucg/__triton_launcher.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+{"op": "add", "device": "cuda:0", "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU", "backend": "triton", "reference": "ntops_lab.testing.specs.pointwise.add.run_pytorch", "shapes": [[257], [257]], "dtype": "torch.float32", "seed": 20260917, "atol": 0.001, "rtol": 0.001, "max_abs": 0.0, "max_rel": 0.0, "passed": true}
+.{"op": "sum", "device": "cuda:0", "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU", "backend": "triton", "reference": "ntops_lab.testing.specs.reduction.sum.run_pytorch", "shapes": [[17, 33]], "dtype": "torch.float32", "seed": 20260917, "atol": 0.001, "rtol": 0.001, "max_abs": 9.5367431640625e-07, "max_rel": 4.386824319384207e-06, "passed": true}
+.In file included from /home/zqr/cpython-3.12/include/python3.12/Python.h:12,
+                 from /tmp/tmpa3k2ejw_/__triton_launcher.c:4:
+/home/zqr/cpython-3.12/include/python3.12/pyconfig.h:1874:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1874 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/zqr/nt-phase0/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpa3k2ejw_/__triton_launcher.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+{"op": "mm", "device": "cuda:0", "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU", "backend": "triton", "reference": "ntops_lab.testing.specs.linear.mm.run_pytorch", "shapes": [[64, 32], [32, 32]], "dtype": "torch.float32", "seed": 20260917, "atol": 0.1, "rtol": 0.1, "max_abs": 0.017647743225097656, "max_rel": 0.20935048585703608, "passed": true}
+.In file included from /home/zqr/cpython-3.12/include/python3.12/Python.h:12,
+                 from /tmp/tmp86k3sap7/__triton_launcher.c:4:
+/home/zqr/cpython-3.12/include/python3.12/pyconfig.h:1874:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1874 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/zqr/nt-phase0/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmp86k3sap7/__triton_launcher.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+{"op": "add_layer_norm_relu", "device": "cuda:0", "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU", "backend": "triton", "reference": "ntops_lab.testing.specs.fused.general.add_layer_norm_relu.run_pytorch", "shapes": [[17, 32], [17, 32], [32], [32]], "dtype": "torch.float32", "seed": 20260917, "atol": 0.0001, "rtol": 0.0001, "max_abs": 1.1920928955078125e-07, "max_rel": 1.6296649725695698e-06, "passed": true}
+.In file included from /home/zqr/cpython-3.12/include/python3.12/Python.h:12,
+                 from /tmp/tmpv2p6g5mg/__triton_launcher.c:4:
+/home/zqr/cpython-3.12/include/python3.12/pyconfig.h:1874:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1874 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/zqr/nt-phase0/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpv2p6g5mg/__triton_launcher.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+.In file included from /home/zqr/cpython-3.12/include/python3.12/Python.h:12,
+                 from /tmp/tmpacpcodnz/__triton_launcher.c:4:
+/home/zqr/cpython-3.12/include/python3.12/pyconfig.h:1874:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1874 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/zqr/nt-phase0/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpacpcodnz/__triton_launcher.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+............In file included from /home/zqr/cpython-3.12/include/python3.12/Python.h:12,
+                 from /tmp/tmph73xb2a1/__triton_launcher.c:4:
+/home/zqr/cpython-3.12/include/python3.12/pyconfig.h:1874:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1874 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/zqr/nt-phase0/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmph73xb2a1/__triton_launcher.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/zqr/cpython-3.12/include/python3.12/Python.h:12,
+                 from /tmp/tmpjrn9qfgr/__triton_launcher.c:4:
+/home/zqr/cpython-3.12/include/python3.12/pyconfig.h:1874:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1874 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/zqr/nt-phase0/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpjrn9qfgr/__triton_launcher.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+..........In file included from /home/zqr/cpython-3.12/include/python3.12/Python.h:12,
+                 from /tmp/tmpid1kymt7/__triton_launcher.c:4:
+/home/zqr/cpython-3.12/include/python3.12/pyconfig.h:1874:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1874 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/zqr/nt-phase0/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpid1kymt7/__triton_launcher.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/zqr/cpython-3.12/include/python3.12/Python.h:12,
+                 from /tmp/tmpry8sroal/__triton_launcher.c:4:
+/home/zqr/cpython-3.12/include/python3.12/pyconfig.h:1874:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1874 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/zqr/nt-phase0/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpry8sroal/__triton_launcher.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+...In file included from /home/zqr/cpython-3.12/include/python3.12/Python.h:12,
+                 from /tmp/tmpfgpc19y6/__triton_launcher.c:4:
+/home/zqr/cpython-3.12/include/python3.12/pyconfig.h:1874:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1874 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/zqr/nt-phase0/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpfgpc19y6/__triton_launcher.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+...In file included from /home/zqr/cpython-3.12/include/python3.12/Python.h:12,
+                 from /tmp/tmpbdux4ncp/__triton_launcher.c:4:
+/home/zqr/cpython-3.12/include/python3.12/pyconfig.h:1874:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1874 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/zqr/nt-phase0/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpbdux4ncp/__triton_launcher.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+..{"op": "add", "device": "cuda:0", "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU", "backend": "triton", "reference": "ntops_lab.testing.specs.pointwise.add.run_pytorch", "shapes": [[1048576], [1048576]], "dtype": "torch.float32", "seed": null, "atol": 0.001, "rtol": 0.001, "max_abs": 0.0, "max_rel": 0.0, "passed": true}
+.{"op": "sum", "device": "cuda:0", "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU", "backend": "triton", "reference": "ntops_lab.testing.specs.reduction.sum.run_pytorch", "shapes": [[65536, 32]], "dtype": "torch.float32", "seed": null, "atol": 0.001, "rtol": 0.001, "max_abs": 3.814697265625e-06, "max_rel": 0.016853932584269662, "passed": true}
+.{"op": "mm", "device": "cuda:0", "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU", "backend": "triton", "reference": "ntops_lab.testing.specs.linear.mm.run_pytorch", "shapes": [[32, 32], [32, 32]], "dtype": "torch.float16", "seed": null, "atol": 0.1, "rtol": 0.1, "max_abs": 0.0, "max_rel": 0.0, "passed": true}
+.{"op": "add_layer_norm_relu", "device": "cuda:0", "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU", "backend": "triton", "reference": "ntops_lab.testing.specs.fused.general.add_layer_norm_relu.run_pytorch", "shapes": [[2048, 32], [2048, 32], [32], [32]], "dtype": "torch.float32", "seed": null, "atol": 0.0001, "rtol": 0.0001, "max_abs": 4.76837158203125e-07, "max_rel": 0.0026730422444216544, "passed": true}
+{"op": "add_layer_norm_relu", "device": "cuda:0", "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU", "backend": "triton", "reference": "ntops_lab.testing.specs.fused.general.add_layer_norm_relu.run_pytorch", "shapes": [[2048, 64], [2048, 64], [64], [64]], "dtype": "torch.float32", "seed": null, "atol": 0.0001, "rtol": 0.0001, "max_abs": 7.152557373046875e-07, "max_rel": 0.00016161117396482067, "passed": true}
+.
+44 passed in 105.37s (0:01:45)
