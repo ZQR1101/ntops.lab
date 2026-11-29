@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import math
 import os
 import platform
 import random
@@ -47,6 +46,7 @@ def device_snapshot():
 
 
 def measure_case(torch, functions, case, repeat, compile_ms):
+    from triton.compiler.compiler import CompiledKernel
     from triton.runtime.jit import JITFunction
 
     rows, width, dtype = case
@@ -57,7 +57,13 @@ def measure_case(torch, functions, case, repeat, compile_ms):
     record = {"shape": [rows, width], "dtype": dtype, "atol": 0.001, "rtol": 0.001,
               "first_call_ms": {}, "compile_ms": {}, "max_abs": {}, "max_rel": {}, "launch": {}}
     launches = []
+    grids = []
     jit_run = JITFunction.run
+    launch_metadata = CompiledKernel.launch_metadata
+
+    def inspect_grid(binary, grid, stream, *args):
+        grids.append(list(grid))
+        return launch_metadata(binary, grid, stream, *args)
 
     def inspect_launch(jit, *args, **kwargs):
         binary = jit_run(jit, *args, **kwargs)
@@ -71,14 +77,16 @@ def measure_case(torch, functions, case, repeat, compile_ms):
     for name, fn in functions.items():
         start_compile = len(compile_ms)
         launches.clear()
-        with patch.object(JITFunction, "run", inspect_launch):
+        grids.clear()
+        with patch.object(JITFunction, "run", inspect_launch), patch.object(
+            CompiledKernel, "launch_metadata", inspect_grid
+        ):
             t0 = time.perf_counter_ns()
             actual = fn(x)
             torch.cuda.synchronize()
             record["first_call_ms"][name] = (time.perf_counter_ns() - t0) / 1e6
         if launches:
-            tile = 1 if name == "baseline" else int(name)
-            record["launch"][name] = dict(**launches[-1], ctas=math.ceil(rows / tile))
+            record["launch"][name] = dict(**launches[-1], grid=grids[-1])
         record["compile_ms"][name] = compile_ms[start_compile:]
         error = (actual.double() - expected.double()).abs()
         record["max_abs"][name] = error.max().item()
