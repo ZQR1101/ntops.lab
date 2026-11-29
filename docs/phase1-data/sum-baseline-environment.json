@@ -1,0 +1,13 @@
+{
+  "git_commit": "215f2f6",
+  "sum_source_baseline": "63c74a4f258b41fce40c989653ea3e12e707d0bc",
+  "ninetoothed_commit": "4295e9c767805b619418f9ab8d0692f186772b1b",
+  "date": "2026-11-29",
+  "os": "Ubuntu 26.04 LTS on WSL2 6.18.33.1",
+  "nvidia_driver": "592.00",
+  "gcc": "15.2.0",
+  "python": "3.12.12",
+  "test_command": "PYTHONPATH=src LD_LIBRARY_PATH=/usr/lib/wsl/lib TRITON_LIBCUDA_PATH=/usr/lib/wsl/lib ~/nt-phase0/bin/python tools/phase0_bench.py sum docs/phase1-data/sum-baseline.json",
+  "result": "passed",
+  "samples": "sum-baseline.json"
+}
