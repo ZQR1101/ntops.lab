@@ -1,0 +1,4 @@
+interface:
+  display_name: "NineToothed Compiler Development"
+  short_description: "Bootstrap and develop the NineToothed compiler"
+  default_prompt: "Use $ninetoothed-compiler-development to prepare a NineToothed compiler workspace and start a verified development task."

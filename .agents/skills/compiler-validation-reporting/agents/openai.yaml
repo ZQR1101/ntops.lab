@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compiler Validation Reporting"
+  short_description: "Produce compiler validation reports"
+  default_prompt: "Use $compiler-validation-reporting to produce a rigorous compiler validation report."

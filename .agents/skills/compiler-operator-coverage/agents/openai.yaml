@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compiler Operator Coverage"
+  short_description: "Build diverse operator coverage suites"
+  default_prompt: "Use $compiler-operator-coverage to design a diverse compiler operator coverage suite."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compiler Runtime Materialization"
+  short_description: "Design JIT, AOT, runtime, ABI, and binary caches"
+  default_prompt: "Use $compiler-runtime-materialization to design or audit compiler runtime materialization."

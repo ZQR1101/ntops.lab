@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compiler Lowering Audit"
+  short_description: "Audit lowering traces for generality"
+  default_prompt: "Use $compiler-lowering-audit to audit whether compiler lowering is generic rather than template-specialized."

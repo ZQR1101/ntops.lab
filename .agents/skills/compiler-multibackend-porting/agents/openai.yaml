@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compiler Multi-Backend Porting"
+  short_description: "Add new compiler backend targets"
+  default_prompt: "Use $compiler-multibackend-porting to add a new backend target to an SSA compiler."

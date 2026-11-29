@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compiler Capability Testing"
+  short_description: "Layer compiler tests by language and hardware capability"
+  default_prompt: "Use $compiler-capability-testing to design a capability-layered compiler test matrix."

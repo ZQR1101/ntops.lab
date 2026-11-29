@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compiler SSA Lowering"
+  short_description: "Lower source syntax into SSA IR"
+  default_prompt: "Use $compiler-ssa-lowering to lower a DSL frontend into SSA-style IR."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compiler Pass Pipeline"
+  short_description: "Build pass registries and pipelines"
+  default_prompt: "Use $compiler-pass-pipeline to design a compiler pass registry and optimization pipeline."

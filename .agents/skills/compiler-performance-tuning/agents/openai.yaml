@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compiler Performance Tuning"
+  short_description: "Tune compiler-generated kernels"
+  default_prompt: "Use $compiler-performance-tuning to benchmark and optimize compiler-generated kernels."

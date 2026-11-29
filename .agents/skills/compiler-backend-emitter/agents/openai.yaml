@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compiler Backend Emitter"
+  short_description: "Emit target source from generic IR"
+  default_prompt: "Use $compiler-backend-emitter to design a backend source emitter from SSA IR."

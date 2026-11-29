@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compiler IR Architecture"
+  short_description: "Design layered compiler IR systems"
+  default_prompt: "Use $compiler-ir-architecture to design a layered IR architecture for a compiler."
