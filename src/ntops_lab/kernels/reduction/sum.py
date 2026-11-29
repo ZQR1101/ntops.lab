@@ -27,16 +27,17 @@ def run(*inputs):
     return out
 
 @cache
-def _multirow_kernel(rows_per_program):
+def _multirow_kernel(rows_per_program, rows, width):
+    block_width = 1 << (width - 1).bit_length()
     def tile_rows(x, out):
-        return x.tile((rows_per_program, -1)), out.tile((rows_per_program,))
+        return x.tile((rows_per_program, block_width)), out.tile((rows_per_program,))
 
     backend = resolve_target(None)
     passes = default_spec(backend.value).passes
     insertion = passes.index("ssa.select_schedule") + 1
     pipeline = (*passes[:insertion], "ssa.group_reduction_rows", *passes[insertion:])
     return ninetoothed.make(
-        tile_rows, multirow_application, (Tensor(2), Tensor(1)),
+        tile_rows, multirow_application, (Tensor(shape=(rows, width)), Tensor(shape=(rows,))),
         kernel_name=f"ntops_lab_sum_rows_{rows_per_program}",
         pipeline=pipeline,
     )
@@ -50,5 +51,7 @@ def run_tiled(x, rows_per_program):
     if x.dtype not in (torch.float16, torch.bfloat16, torch.float32):
         raise ValueError("multi-row sum requires float16, bfloat16 or float32 input")
     out = torch.empty((x.shape[0],), device=x.device, dtype=x.dtype)
-    _multirow_kernel(rows_per_program)(x, out)
+    if 0 in x.shape:
+        return run(x)
+    _multirow_kernel(rows_per_program, *x.shape)(x, out)
     return out
