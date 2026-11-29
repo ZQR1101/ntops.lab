@@ -8,6 +8,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import ninetoothed
 import torch
 import triton
 
@@ -35,7 +36,8 @@ def main():
                     finite = torch.isfinite(expected) & torch.isfinite(actual)
                     reference = expected[finite].double()
                     error = (actual[finite].double() - reference).abs()
-                    relative = error / reference.abs().clamp_min(torch.finfo(torch.float64).tiny)
+                    nonzero = reference != 0
+                    relative = error[nonzero] / reference[nonzero].abs()
                     result.update(max_abs=error.max().item() if error.numel() else None,
                                   max_rel=relative.max().item() if relative.numel() else None)
                     torch.testing.assert_close(actual, expected, atol=0.001, rtol=0.001, equal_nan=True)
@@ -49,6 +51,11 @@ def main():
         driver=subprocess.check_output(["nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader"], text=True).strip(),
         gpu=torch.cuda.get_device_name(), os=platform.platform(), python=platform.python_version(),
         torch=str(torch.__version__), triton=triton.__version__, cuda=torch.version.cuda,
+        compiler_git=subprocess.check_output(
+            ["git", "-C", str(Path(ninetoothed.__file__).parent), "rev-parse", "HEAD"],
+            text=True,
+        ).strip(),
+        host_compiler=subprocess.check_output(["cc", "--version"], text=True).splitlines()[0],
         backend="triton", seed=20260917, results=results,
     )
     Path(sys.argv[1]).write_text(json.dumps(record, indent=2, allow_nan=False) + "\n")
