@@ -1,3 +1,6 @@
+import importlib
+import os
+
 import pytest
 
 torch = pytest.importorskip("torch")
@@ -28,3 +31,15 @@ def test_cuda_adapter_routes_to_selected_index(monkeypatch):
     assert calls == [device]
     with pytest.raises(RuntimeError, match="index 2 unavailable"):
         select_device("cuda:2")
+
+
+@pytest.mark.skipif(os.getenv("NTOPS_RUN_OPERATOR_VALIDATION") != "1", reason="GPU validation is opt-in")
+@pytest.mark.parametrize(("module", "shape"), [
+    ("pointwise.add", {"numel": 257}),
+    ("reduction.sum", {"rows": 17, "dim": 33}),
+    ("linear.mm", {"m": 64, "n": 32, "k": 32}),
+    ("fused.general.add_layer_norm_relu", {"rows": 17, "hidden": 32}),
+])
+def test_explicit_cuda_spec(module, shape):
+    spec = importlib.import_module("ntops_lab.testing.specs." + module)
+    spec.check(device="cuda:0", seed=20260917, dtype=torch.float32, **shape)
