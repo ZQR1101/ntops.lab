@@ -1,3 +1,5 @@
+from functools import cache
+
 import torch
 import ninetoothed
 import ninetoothed.language as ntl
@@ -17,4 +19,24 @@ def run(*inputs):
     x, = inputs
     out = torch.empty((x.shape[0],), device=x.device, dtype=x.dtype)
     kernel(x, out)
+    return out
+
+@cache
+def _multirow_kernel(rows_per_program):
+    def tile_rows(x, out):
+        return x.tile((rows_per_program, -1)), out.tile((rows_per_program,))
+
+    return ninetoothed.make(
+        tile_rows, application, (Tensor(2), Tensor(1)),
+        kernel_name=f"ntops_lab_sum_rows_{rows_per_program}",
+    )
+
+def run_tiled(x, rows_per_program):
+    """Experiment with independent rows per program using the original sum."""
+    if rows_per_program == 1:
+        return run(x)
+    if rows_per_program not in (2, 4, 8):
+        raise ValueError("rows_per_program must be one of 1, 2, 4, 8")
+    out = torch.empty((x.shape[0],), device=x.device, dtype=x.dtype)
+    _multirow_kernel(rows_per_program)(x, out)
     return out
