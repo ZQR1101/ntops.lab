@@ -13,6 +13,9 @@ def arrangement(x, out):
 def application(x, out):
     out = ntl.sum(x, axis=1)
 
+def multirow_application(x, out):
+    out = ntl.sum(x.to(ntl.float32), axis=1)
+
 kernel = ninetoothed.make(arrangement, application, (Tensor(2), Tensor(1)), kernel_name="ntops_lab_sum")
 
 def run(*inputs):
@@ -27,7 +30,7 @@ def _multirow_kernel(rows_per_program):
         return x.tile((rows_per_program, -1)), out.tile((rows_per_program,))
 
     return ninetoothed.make(
-        tile_rows, application, (Tensor(2), Tensor(1)),
+        tile_rows, multirow_application, (Tensor(2), Tensor(1)),
         kernel_name=f"ntops_lab_sum_rows_{rows_per_program}",
     )
 
@@ -37,6 +40,8 @@ def run_tiled(x, rows_per_program):
         return run(x)
     if rows_per_program not in (2, 4, 8):
         raise ValueError("rows_per_program must be one of 1, 2, 4, 8")
+    if x.dtype not in (torch.float16, torch.bfloat16, torch.float32):
+        raise ValueError("multi-row sum requires float16, bfloat16 or float32 input")
     out = torch.empty((x.shape[0],), device=x.device, dtype=x.dtype)
     _multirow_kernel(rows_per_program)(x, out)
     return out

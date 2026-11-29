@@ -87,8 +87,8 @@ def measure_case(torch, functions, case, repeat, compile_ms):
         except AssertionError as exc:
             record.setdefault("errors", {})[name] = str(exc)
 
-    if record.get("errors"):
-        return record
+    functions = {name: fn for name, fn in functions.items()
+                 if name not in record.get("errors", {})}
     graphs = {}
     for name, fn in functions.items():
         for _ in range(10):
