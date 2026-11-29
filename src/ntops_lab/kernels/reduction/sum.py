@@ -4,6 +4,8 @@ import torch
 import ninetoothed
 import ninetoothed.language as ntl
 from ninetoothed import Tensor
+from ninetoothed.compiler.driver import resolve_target
+from ninetoothed.compiler.passes import default_spec
 
 BLOCK_M = 1
 
@@ -29,9 +31,14 @@ def _multirow_kernel(rows_per_program):
     def tile_rows(x, out):
         return x.tile((rows_per_program, -1)), out.tile((rows_per_program,))
 
+    backend = resolve_target(None)
+    passes = default_spec(backend.value).passes
+    insertion = passes.index("ssa.select_schedule") + 1
+    pipeline = (*passes[:insertion], "ssa.group_reduction_rows", *passes[insertion:])
     return ninetoothed.make(
         tile_rows, multirow_application, (Tensor(2), Tensor(1)),
         kernel_name=f"ntops_lab_sum_rows_{rows_per_program}",
+        pipeline=pipeline,
     )
 
 def run_tiled(x, rows_per_program):
