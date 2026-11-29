@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import os
 import platform
 import random
@@ -45,19 +46,37 @@ def device_snapshot():
 
 
 def measure_case(torch, functions, case, repeat, compile_ms):
+    from triton.runtime.jit import JITFunction
+
     rows, width, dtype = case
     torch.manual_seed(SEED)
     x = torch.randn((rows, width), dtype=getattr(torch, dtype), device="cuda")
     expected = x.sum(1)
     torch.cuda.synchronize()
     record = {"shape": [rows, width], "dtype": dtype, "atol": 0.001, "rtol": 0.001,
-              "first_call_ms": {}, "compile_ms": {}, "max_abs": {}, "max_rel": {}}
+              "first_call_ms": {}, "compile_ms": {}, "max_abs": {}, "max_rel": {}, "launch": {}}
+    launches = []
+    jit_run = JITFunction.run
+
+    def inspect_launch(jit, *args, **kwargs):
+        binary = jit_run(jit, *args, **kwargs)
+        if binary is not None and not kwargs.get("warmup"):
+            launches.append(dict(name=binary.name, warps=binary.metadata.num_warps,
+                                 registers=binary.n_regs, spills=binary.n_spills,
+                                 shared_bytes=binary.metadata.shared))
+        return binary
+
     for name, fn in functions.items():
         start_compile = len(compile_ms)
-        t0 = time.perf_counter_ns()
-        actual = fn(x)
-        torch.cuda.synchronize()
-        record["first_call_ms"][name] = (time.perf_counter_ns() - t0) / 1e6
+        launches.clear()
+        with patch.object(JITFunction, "run", inspect_launch):
+            t0 = time.perf_counter_ns()
+            actual = fn(x)
+            torch.cuda.synchronize()
+            record["first_call_ms"][name] = (time.perf_counter_ns() - t0) / 1e6
+        if launches:
+            tile = 1 if name == "baseline" else int(name)
+            record["launch"][name] = dict(**launches[-1], ctas=math.ceil(rows / tile))
         record["compile_ms"][name] = compile_ms[start_compile:]
         error = (actual.double() - expected.double()).abs()
         record["max_abs"][name] = error.max().item()
@@ -103,6 +122,11 @@ def measure_case(torch, functions, case, repeat, compile_ms):
     record.update(data)
     record["stats"] = {metric: {name: stats(v) for name, v in groups.items()}
                        for metric, groups in data.items()}
+    logical_bytes = (rows * width + rows) * x.element_size()
+    record["logical_gb_per_second"] = {
+        name: logical_bytes / summary["p50"] / 1000
+        for name, summary in record["stats"]["device_us"].items()
+    }
     return record
 
 
