@@ -1,0 +1,22 @@
+{
+  "compiler_git": "4295e9c767805b619418f9ab8d0692f186772b1b",
+  "date": "2026-11-29",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "driver": "592.00",
+  "backend": "triton",
+  "python": "3.12.12",
+  "torch": "2.8.0+cu128",
+  "triton": "3.4.0",
+  "host_compiler": "GCC 15.2.0",
+  "os": "Ubuntu 26.04 LTS on WSL2 6.18.33.1",
+  "default_regressions": {
+    "git_at_start": "385058c",
+    "source_note": "Candidate-only precision fix committed during the run. This suite exercises the unchanged baseline path.",
+    "result": "42 passed",
+    "command": "NTOPS_RUN_OPERATOR_VALIDATION=1 python -m pytest -s -o addopts=-q --junitxml=docs/phase1-data/operator-regressions.xml tests/test_validation_device.py tests/test_source_quality.py tests/test_current_compiler_regressions.py tests/test_alias_exports.py tests/test_operator_gpu_validation.py::test_operator_matches_pytorch[add] tests/test_operator_gpu_validation.py::test_operator_matches_pytorch[sum] tests/test_operator_gpu_validation.py::test_operator_matches_pytorch[mm] tests/test_operator_gpu_validation.py::test_operator_matches_pytorch[add_layer_norm_relu]"
+  },
+  "explicit_device": {
+    "git_at_start": "2013be3",
+    "command": "NTOPS_RUN_OPERATOR_VALIDATION=1 python -m pytest -s -o addopts=-q --junitxml=docs/phase1-data/device-explicit.xml tests/test_validation_device.py"
+  }
+}
