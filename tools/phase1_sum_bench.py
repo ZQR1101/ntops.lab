@@ -6,6 +6,7 @@ import math
 import os
 import platform
 import random
+import re
 import shlex
 import statistics
 import subprocess
@@ -63,7 +64,8 @@ def measure_case(torch, functions, case, repeat, compile_ms):
         if binary is not None and not kwargs.get("warmup"):
             launches.append(dict(name=binary.name, warps=binary.metadata.num_warps,
                                  registers=binary.n_regs, spills=binary.n_spills,
-                                 shared_bytes=binary.metadata.shared))
+                                 shared_bytes=binary.metadata.shared,
+                                 loads=sorted(set(re.findall(r"\bld\.global[.\w]+", binary.asm["ptx"])))))
         return binary
 
     for name, fn in functions.items():
@@ -142,6 +144,7 @@ def measure(args):
         "time": datetime.now().astimezone().isoformat(), "python": platform.python_version(),
         "os": platform.platform(), "torch": str(torch.__version__), "cuda": torch.version.cuda,
         "triton": triton.__version__, "gpu_start": device_snapshot(), "seed": SEED,
+        "host_compiler": subprocess.check_output(["cc", "--version"], text=True).splitlines()[0],
         "command": shlex.join([sys.executable, *sys.argv]), "repeat": args.repeat,
         "backend": os.getenv("NINETOOTHED_BACKEND", "triton"), "replays": REPLAYS,
         "graph_calls": GRAPH_CALLS, "shapes": [],
